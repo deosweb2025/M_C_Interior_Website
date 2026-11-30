@@ -56,16 +56,16 @@ export default function Hero() {
         </AnimatePresence>
 
         {/* Bright, Balanced Editorial Scrims */}
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#120E0E]/72 via-[#120E0E]/34 to-transparent" />
-        <div className="sm:hidden absolute inset-0 bg-gradient-to-t from-[#120E0E]/90 via-[#120E0E]/45 to-[#120E0E]/35" />
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#120E0E]/45 via-transparent to-[#120E0E]/30" />
+        <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#120E0E]/82 via-[#120E0E]/48 to-transparent" />
+        <div className="sm:hidden absolute inset-0 bg-gradient-to-t from-[#120E0E]/90 via-[#120E0E]/55 to-[#120E0E]/35" />
+        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#120E0E]/50 via-transparent to-[#120E0E]/30" />
       </div>
 
       <Container className="relative z-20">
         <div className="max-w-3xl text-center sm:text-left mx-auto sm:mx-0">
           <div className="hero-eyebrow flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 mb-4 sm:mb-5">
-            <span className="h-[1.5px] w-6 sm:w-8 bg-[#B93732] shrink-0" />
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.26em] text-[#F5EFEA]/90">
+            <span className="h-[2px] w-6 sm:w-8 bg-[#B93732] shrink-0" />
+            <span className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-[0.22em] text-white drop-shadow-sm">
               {siteData.home.hero.eyebrow}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function Hero() {
             Precision.
           </h1>
 
-          <p className="hero-desc mt-4 sm:mt-6 text-[0.9375rem] sm:text-[1.0625rem] text-[#E8DFDA]/90 leading-relaxed max-w-xl mx-auto sm:mx-0">
+          <p className="hero-desc mt-4 sm:mt-6 text-base sm:text-lg font-medium text-white leading-relaxed max-w-xl mx-auto sm:mx-0 [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
             {siteData.home.hero.description}
           </p>
 

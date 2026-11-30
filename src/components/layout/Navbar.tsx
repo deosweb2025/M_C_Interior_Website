@@ -49,15 +49,15 @@ export default function Navbar() {
             <BrandLogo size={42} className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div className="leading-none">
               <span
-                className={`block font-display text-lg sm:text-xl font-semibold tracking-[0.12em] transition-colors ${
+                className={`block font-display text-xl sm:text-2xl font-bold tracking-[0.12em] transition-colors ${
                   useLightText ? 'text-white' : 'text-[#161212]'
                 }`}
               >
                 {siteData.company.name}
               </span>
               <span
-                className={`block font-mono text-[9px] uppercase tracking-[0.22em] mt-1 transition-colors ${
-                  useLightText ? 'text-[#E05A53]' : 'text-[#B93732]'
+                className={`block font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mt-1 transition-colors ${
+                  useLightText ? 'text-[#F2847D]' : 'text-[#B93732]'
                 }`}
               >
                 {siteData.company.tagline}

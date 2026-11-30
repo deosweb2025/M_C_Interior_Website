@@ -98,7 +98,7 @@ export default function Footer() {
             <div className="flex items-center gap-3.5">
               <BrandLogo size={44} className="shrink-0" />
               <div>
-                <span className="block font-display text-2xl font-semibold tracking-[0.1em] text-white">
+                <span className="block font-display text-2xl sm:text-[1.75rem] font-bold tracking-[0.1em] text-white">
                   {siteData.company.name}
                 </span>
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E05A53] mt-0.5">

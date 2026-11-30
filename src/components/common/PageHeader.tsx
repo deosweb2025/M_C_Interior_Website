@@ -392,7 +392,7 @@ export default function PageHeader({
           className="pointer-events-none absolute inset-0"
         >
           <img
-            src="/images/hero-1.jpg"
+            src="/images/contact-63.jpg"
             alt=""
             className="img-enhanced h-full w-full object-cover brightness-105"
           />

@@ -83,19 +83,19 @@ export const siteData = {
       secondaryCta: { label: 'Book a Consultation', path: '/contact' },
       slides: [
         {
-          image: '/images/hero-1.jpg',
-          caption: 'Residential Foyer & Custom Wall Panelling',
+          image: '/images/hero-59.jpg',
+          caption: 'Modern Executive Office & Marble Inlay Architecture',
+          location: 'Commercial Workspace Interior',
+        },
+        {
+          image: '/images/hero-79.jpg',
+          caption: 'Luxury Master Bedroom & 3D Wall Panelling',
+          location: 'Bespoke Residential Suite',
+        },
+        {
+          image: '/images/hero-65.jpg',
+          caption: 'Luxury Dining Suite, Fluted Wood & Crystal Chandelier',
           location: 'Turnkey Home Interior',
-        },
-        {
-          image: '/images/hero-2.jpg',
-          caption: 'Modular Kitchen & Open Dining Architecture',
-          location: 'Bespoke Culinary Space',
-        },
-        {
-          image: '/images/hero-3.jpg',
-          caption: 'Luxury Commercial Reception & Fluted Woodwork',
-          location: 'Commercial & Salon Interior',
         },
       ],
     },

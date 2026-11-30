@@ -14,31 +14,64 @@ export default function BrandLogo({ size = 44, className = '' }: BrandLogoProps)
       aria-label="M . C . INTERIOR Logo"
       className={className}
     >
-      {/* Circular Brand Red Badge */}
-      <circle cx="50" cy="50" r="47" fill="#B93732" stroke="#FAF8F5" strokeOpacity="0.25" strokeWidth="2" />
+      <defs>
+        <linearGradient id="mcCrimson" x1="12" y1="12" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#D64943" />
+          <stop offset="100%" stopColor="#962925" />
+        </linearGradient>
+      </defs>
 
-      {/* Left Crescent Swoop */}
+      {/* Deep Espresso Architectural Medallion */}
+      <rect
+        x="4"
+        y="4"
+        width="92"
+        height="92"
+        rx="18"
+        fill="#161212"
+        stroke="url(#mcCrimson)"
+        strokeWidth="3.5"
+      />
+
+      {/* Inner Fine Hairline Frame */}
+      <rect
+        x="11"
+        y="11"
+        width="78"
+        height="78"
+        rx="12"
+        stroke="#FAF8F5"
+        strokeOpacity="0.16"
+        strokeWidth="1.2"
+      />
+
+      {/* Architectural Keystone Accent */}
+      <path d="M50 18L53.5 22H46.5L50 18Z" fill="#E05A53" />
+
+      {/* Precision Geometric 'M' */}
       <path
-        d="M44.5 19C26.5 19.5 15.5 34.5 16.5 52.5C17.4 68.5 28.2 79 39.5 80.5H28.5C17.5 73.5 12 60.5 12 47C12 28.5 25.5 16.5 44.5 19Z"
+        d="M23 73V31H30.5L46 53.5L61.5 31H69V73H61.5V43.5L48.2 62.5H43.8L30.5 43.5V73H23Z"
         fill="#FAF8F5"
       />
 
-      {/* Bold Central M */}
+      {/* Interlocking Crimson Architectural 'C' */}
       <path
-        d="M31.5 79.5V34.5H42.5L51.5 56.5L60.5 34.5H71.5V79.5H62V52.5L54.2 70.5H48.8L41 52.5V79.5H31.5Z"
-        fill="#FAF8F5"
+        d="M78.5 38.5C75.5 33.8 70.5 31 64.5 31C54.8 31 48 39.2 48 52C48 64.8 54.8 73 64.5 73C70.5 73 75.5 70.2 78.5 65.5"
+        stroke="url(#mcCrimson)"
+        strokeWidth="6.5"
+        strokeLinecap="round"
       />
 
-      {/* Top Curved Wing (F upper bar) */}
-      <path
-        d="M65.5 34.5H75.5C82.5 34.5 88.5 30.5 91.5 24.5C90.5 35.5 83.5 43.5 72.5 43.5H65.5V34.5Z"
-        fill="#FAF8F5"
-      />
-
-      {/* Middle Curved Wing (F lower bar) */}
-      <path
-        d="M65.5 51H74.5C80.5 51 85.5 48 88 43C87 52.5 81 59 71.5 59H65.5V51Z"
-        fill="#FAF8F5"
+      {/* Subtle Base Architectural Datum Line */}
+      <line
+        x1="28"
+        y1="81"
+        x2="72"
+        y2="81"
+        stroke="#E05A53"
+        strokeOpacity="0.55"
+        strokeWidth="1.4"
+        strokeLinecap="round"
       />
     </svg>
   );
