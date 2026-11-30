@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-alabaster: #FAF8F5;
+  --color-travertine: #F5EFEA;
+  --color-espresso: #161212;
+  --color-charcoal: #1A1515;
+  --color-taupe: #6B5F5D;
+  --color-crimson: #B93732;
+  --color-crimson-light: #E05A53;
+  --color-crimson-dark: #962925;
+  --color-hairline: #E8DFDA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1A1515;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Subtle architectural clarity & color richness enhancement for client photography */
+.img-enhanced {
+  filter: contrast(1.04) saturate(1.06) brightness(1.01);
+  image-rendering: high-quality;
+}
+
+/* Smooth animated luxury gradient for Hero headline */
+@keyframes heroGradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-animated-gradient {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #f5efea 22%,
+    #f2847d 44%,
+    #ffd6cc 54%,
+    #ffffff 76%,
+    #f5efea 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroGradientShimmer 6s ease-in-out infinite;
+}
+
+/* Luxury animated tracing border for service cards */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spinCardBorder {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.service-card-frame {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 4px;
+  background: #e8dfda;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.service-card-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 240deg,
+    #e05a53 295deg,
+    #b93732 330deg,
+    #f5efea 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  animation: spinCardBorder 5s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.service-card-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 45px -15px rgba(22, 18, 18, 0.16);
+}
+
+.service-card-frame:hover::before {
+  opacity: 1;
+  animation-duration: 2.6s;
+}
+
+/* Luxury dark-gallery animated border */
+.gallery-dark-frame {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.gallery-dark-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 230deg,
+    #b93732 290deg,
+    #e05a53 330deg,
+    #faf8f5 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  animation: spinCardBorder 6s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-dark-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.65);
+}
+
+.gallery-dark-frame:hover::before {
+  opacity: 1;
+  animation-duration: 2.8s;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1C2BC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B93732;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
