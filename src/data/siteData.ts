@@ -19,13 +19,13 @@ export interface GalleryMediaItem {
   poster?: string;
   title: string;
   category:
-    | 'Residential'
-    | 'Modular Kitchen'
-    | 'Commercial & Salon'
-    | 'False Ceiling & Lighting'
-    | 'Exterior & Facade'
-    | 'Project Showcase'
-    | 'Videos';
+  | 'Residential'
+  | 'Modular Kitchen'
+  | 'Commercial & Salon'
+  | 'False Ceiling & Lighting'
+  | 'Exterior & Facade'
+  | 'Project Showcase'
+  | 'Videos';
   aspect?: 'landscape' | 'portrait' | 'square';
 }
 
@@ -78,7 +78,7 @@ export const siteData = {
       eyebrow: 'Amta, Howrah • Complete Interior Solution',
       heading: 'Spaces Crafted with Architectural Precision.',
       description:
-        'From luxury residences and modular kitchens to bespoke commercial showrooms and salons — M . C . INTERIOR transforms empty structures into timeless, functional environments.',
+        'From bespoke bedrooms, showrooms, false ceilings, and exterior elevations to custom furniture — M\u00A0.\u00A0C\u00A0.\u00A0INTERIOR crafts timeless turnkey spaces.',
       primaryCta: { label: 'Explore Our Work', path: '/gallery' },
       secondaryCta: { label: 'Book a Consultation', path: '/contact' },
       slides: [
@@ -114,7 +114,7 @@ export const siteData = {
         {
           title: 'Residential & Commercial',
           detail:
-            'Equally experienced in warm family homes, bedrooms, and modular kitchens as well as high-impact salons, retail showrooms, and offices.',
+            'Equally experienced in warm family homes, bedrooms, and custom furniture as well as high-impact commercial interiors, retail showrooms, and exterior elevations.',
         },
         {
           title: 'Crafted Detailing',
@@ -181,13 +181,13 @@ export const siteData = {
     {
       slug: 'residential-interiors',
       index: '01',
-      title: 'Residential & Bedroom Interiors',
-      shortTitle: 'Residential Interiors',
+      title: 'Residential & Commercial Bedroom Interiors',
+      shortTitle: 'Residential & Commercial',
       subtitle: 'Living rooms, master bedrooms, wardrobes & custom TV units',
       description:
         'Warm, cohesive home interiors featuring custom beds, floor-to-ceiling wardrobes, feature walls, and backlit entertainment units.',
       longDescription:
-        'We design and execute complete residential interiors tailored to your family’s lifestyle. From inviting entrance foyers and living rooms with CNC jali dividers to serene master bedrooms with fluted wood headboards, floating bedside tables, and full-height modular wardrobes, every inch is optimized for comfort and elegance.',
+        'We design and execute complete residential and commercial bedroom interiors tailored to your lifestyle. From inviting entrance foyers and living rooms with CNC jali dividers to serene master bedrooms with fluted wood headboards, floating bedside tables, and full-height modular wardrobes, every inch is optimized for comfort and elegance.',
       image: '/images/pic1 (76).jpeg',
       galleryImages: [
         '/images/pic1 (76).jpeg',
@@ -212,73 +212,8 @@ export const siteData = {
       ],
     },
     {
-      slug: 'modular-kitchens-dining',
-      index: '02',
-      title: 'Modular Kitchens & Dining',
-      shortTitle: 'Modular Kitchens',
-      subtitle: 'Ergonomic culinary layouts, tall units & dining partitions',
-      description:
-        'Contemporary L-shaped, U-shaped, and open-plan modular kitchens paired with elegant dining backdrops and smart pantry storage.',
-      longDescription:
-        'A modern kitchen must handle daily Indian cooking effortlessly while remaining an inviting part of your home. We craft modular kitchens with moisture-resistant carcasses, sleek matte or glossy shutters, integrated appliance towers, chimney & hob integration, and coordinated dining wall panelling.',
-      image: '/images/pic1 (74).jpeg',
-      galleryImages: [
-        '/images/pic1 (74).jpeg',
-        '/images/pic1 (71).jpeg',
-        '/images/pic1 (55).jpeg',
-      ],
-      scope: [
-        'L-Shaped, U-Shaped & Parallel Kitchens',
-        'Built-in Oven & Appliance Tall Units',
-        'Overhead Loft & Crockery Cabinets',
-        'Under-Cabinet Task & Profile Lighting',
-        'Dining Room Wall Panelling & Seating',
-        'Quartz & Granite Countertop Finishing',
-      ],
-      highlights: [
-        'Ergonomic work-triangle planning for effortless cooking',
-        'Easy-to-clean laminates, acrylics, and glass-front display cabinets',
-        'Seamless integration with open living and dining areas',
-      ],
-    },
-    {
-      slug: 'commercial-salon-retail',
-      index: '03',
-      title: 'Commercial, Salon & Retail Spaces',
-      shortTitle: 'Commercial & Retail',
-      subtitle: 'Salons, spas, jewellery showrooms, optical stores & offices',
-      description:
-        'High-impact commercial interiors engineered for brand presence, customer flow, illuminated product displays, and luxury ambiance.',
-      longDescription:
-        'Your commercial space is your strongest brand statement. M . C . INTERIOR has extensive hands-on experience executing luxury salons & spas, jewellery showrooms, optical boutiques, and retail outlets—complete with custom reception desks, backlit product shelving, illuminated mirrors, and durable commercial flooring.',
-      image: '/images/pic1 (126).jpeg',
-      galleryImages: [
-        '/images/pic1 (126).jpeg',
-        '/images/pic1 (125).jpeg',
-        '/images/pic1 (128).jpeg',
-        '/images/pic1 (129).jpeg',
-        '/images/pic1 (41).jpeg',
-        '/images/pic1 (42).jpeg',
-        '/images/pic1 (44).jpeg',
-        '/images/pic1 (100).jpeg',
-      ],
-      scope: [
-        'Custom LED-Lit Reception Counters',
-        'Salon Styling Stations & Wash Areas',
-        'Jewellery & Retail Glass Display Counters',
-        'Backlit Brand Signage & Wall Merchandising',
-        'Waiting Lounge Seating & Partitions',
-        'Acoustic & Task Lighting Planning',
-      ],
-      highlights: [
-        'Designed to elevate customer experience and brand credibility',
-        'Precision glass, metal, and wood joinery for retail durability',
-        'Strategic spotlighting that makes merchandise and services shine',
-      ],
-    },
-    {
       slug: 'false-ceiling-lighting',
-      index: '04',
+      index: '02',
       title: 'False Ceiling & Architectural Lighting',
       shortTitle: 'Ceiling & Lighting',
       subtitle: 'Gypsum, wooden coffered ceilings, cove LEDs & CNC jali',
@@ -309,8 +244,38 @@ export const siteData = {
       ],
     },
     {
+      slug: 'exterior-facade-cladding',
+      index: '03',
+      title: 'Exterior Elevation & Pergola Design',
+      shortTitle: 'Exterior & Facade',
+      subtitle: 'ACP cladding, HPL louvers, vertical gardens & building fronts',
+      description:
+        'Modern commercial and residential building elevations featuring ACP cladding, wooden-finish louvers, glass glazing, and terrace pergolas.',
+      longDescription:
+        'First impressions start from the street. M . C . INTERIOR extends its architectural craftsmanship outdoors with weather-resistant ACP (Aluminium Composite Panel) building elevations, structural glazing, outdoor wooden-finish pergola roofing, and vertical planter walls.',
+      image: '/images/pic1 (52).jpeg',
+      galleryImages: [
+        '/images/pic1 (52).jpeg',
+        '/images/pic1 (37).jpeg',
+        '/images/pic1 (33).jpeg',
+      ],
+      scope: [
+        'ACP & HPL Exterior Facade Cladding',
+        'Commercial Building Front Elevations',
+        'Structural Glass & Window Framing',
+        'Outdoor Terrace Pergolas & Louvers',
+        'Vertical Garden & Planter Screens',
+        'Weather-Resistant Exterior Lighting',
+      ],
+      highlights: [
+        'Low-maintenance, weather-resistant exterior materials',
+        'Clean modern architectural lines for homes and commercial buildings',
+        'Complete structural fabrication and finishing',
+      ],
+    },
+    {
       slug: 'custom-furniture-woodwork',
-      index: '05',
+      index: '04',
       title: 'Custom Furniture, Doors & Partitions',
       shortTitle: 'Bespoke Woodwork',
       subtitle: 'Fluted panels, CNC dividers, designer doors & upholstery',
@@ -341,33 +306,95 @@ export const siteData = {
       ],
     },
     {
-      slug: 'exterior-facade-cladding',
-      index: '06',
-      title: 'Exterior Elevation & Pergola Design',
-      shortTitle: 'Exterior & Facade',
-      subtitle: 'ACP cladding, HPL louvers, vertical gardens & building fronts',
+      slug: 'commercial-interiors-showrooms',
+      index: '05',
+      title: 'Commercial Interiors & Showrooms',
+      shortTitle: 'Commercial & Showrooms',
+      subtitle: 'Showrooms, corporate offices, retail boutiques & reception lounges',
       description:
-        'Modern commercial and residential building elevations featuring ACP cladding, wooden-finish louvers, glass glazing, and terrace pergolas.',
+        'High-impact commercial interiors and luxury showrooms engineered for brand presence, illuminated product displays, and seamless customer flow.',
       longDescription:
-        'First impressions start from the street. M . C . INTERIOR extends its architectural craftsmanship outdoors with weather-resistant ACP (Aluminium Composite Panel) building elevations, structural glazing, outdoor wooden-finish pergola roofing, and vertical planter walls.',
-      image: '/images/pic1 (52).jpeg',
+        'Your commercial space is your strongest brand statement. M . C . INTERIOR designs and executes executive offices, jewellery and optical showrooms, retail outlets, and client lounges—complete with custom LED-lit reception desks, backlit display shelving, glass merchandising counters, and durable commercial finishes.',
+      image: '/images/hero-59.jpg',
       galleryImages: [
-        '/images/pic1 (52).jpeg',
-        '/images/pic1 (37).jpeg',
-        '/images/pic1 (33).jpeg',
+        '/images/hero-59.jpg',
+        '/images/pic1 (100).jpeg',
+        '/images/pic1 (41).jpeg',
+        '/images/pic1 (44).jpeg',
+        '/images/pic1 (129).jpeg',
       ],
       scope: [
-        'ACP & HPL Exterior Facade Cladding',
-        'Commercial Building Front Elevations',
-        'Structural Glass & Window Framing',
-        'Outdoor Terrace Pergolas & Louvers',
-        'Vertical Garden & Planter Screens',
-        'Weather-Resistant Exterior Lighting',
+        'Luxury Showroom & Retail Display Counters',
+        'Executive Offices & Conference Cabins',
+        'Custom LED-Lit Reception Desks',
+        'Backlit Brand Signage & Wall Merchandising',
+        'Client Waiting Lounges & Glass Partitions',
+        'Strategic Product & Accent Spotlighting',
       ],
       highlights: [
-        'Low-maintenance, weather-resistant exterior materials',
-        'Clean modern architectural lines for homes and commercial buildings',
-        'Complete structural fabrication and finishing',
+        'Designed to elevate brand credibility and customer experience',
+        'Precision glass, metal, and wood joinery built for high footfall',
+        'Architectural lighting that makes products and interiors stand out',
+      ],
+    },
+    {
+      slug: 'modular-kitchens-dining',
+      index: '06',
+      title: 'Modular Kitchens & Dining',
+      shortTitle: 'Modular Kitchens',
+      subtitle: 'Ergonomic culinary layouts, tall units & dining partitions',
+      description:
+        'Contemporary L-shaped, U-shaped, and open-plan modular kitchens paired with elegant dining backdrops and smart pantry storage.',
+      longDescription:
+        'A modern kitchen must handle daily Indian cooking effortlessly while remaining an inviting part of your home. We craft modular kitchens with moisture-resistant carcasses, sleek matte or glossy shutters, integrated appliance towers, chimney & hob integration, and coordinated dining wall panelling.',
+      image: '/images/pic1 (74).jpeg',
+      galleryImages: [
+        '/images/pic1 (74).jpeg',
+        '/images/pic1 (71).jpeg',
+        '/images/pic1 (55).jpeg',
+      ],
+      scope: [
+        'L-Shaped, U-Shaped & Parallel Kitchens',
+        'Built-in Oven & Appliance Tall Units',
+        'Overhead Loft & Crockery Cabinets',
+        'Under-Cabinet Task & Profile Lighting',
+        'Dining Room Wall Panelling & Seating',
+        'Quartz & Granite Countertop Finishing',
+      ],
+      highlights: [
+        'Ergonomic work-triangle planning for effortless cooking',
+        'Easy-to-clean laminates, acrylics, and glass-front display cabinets',
+        'Seamless integration with open living and dining areas',
+      ],
+    },
+    {
+      slug: 'commercial-salon-retail',
+      index: '07',
+      title: 'Salon, Spa & Boutique Spaces',
+      shortTitle: 'Salon & Spa',
+      subtitle: 'Luxury salons, spas, styling stations & wellness lounges',
+      description:
+        'Bespoke salon and spa interiors featuring illuminated styling mirrors, wash stations, reception counters, and relaxing waiting lounges.',
+      longDescription:
+        'M . C . INTERIOR crafts inviting salon and spa environments tailored for client comfort and stylist efficiency—complete with custom LED-lit mirror stations, dedicated wash areas, plush waiting seating, and warm architectural lighting.',
+      image: '/images/pic1 (126).jpeg',
+      galleryImages: [
+        '/images/pic1 (126).jpeg',
+        '/images/pic1 (125).jpeg',
+        '/images/pic1 (128).jpeg',
+        '/images/pic1 (129).jpeg',
+      ],
+      scope: [
+        'Custom LED-Lit Reception Counters',
+        'Salon Styling Stations & Wash Areas',
+        'Illuminated Mirror & Vanity Framing',
+        'Waiting Lounge Seating & Partitions',
+        'Acoustic & Task Lighting Planning',
+      ],
+      highlights: [
+        'Designed to elevate client comfort and salon ambiance',
+        'Moisture-resistant finishes built for daily salon operations',
+        'Balanced vanity and ambient lighting for accurate colour rendering',
       ],
     },
   ] as ServiceItem[],
@@ -625,6 +652,51 @@ export const siteData = {
       src: '/videos/videos1 (4).mp4',
       poster: '/images/pic1 (74).jpeg',
       title: 'Finished Space Reveal — Showcase IV',
+      category: 'Videos',
+      aspect: 'landscape',
+    },
+    {
+      id: 'vid-5',
+      type: 'video',
+      src: '/videos/videos1 (5).mp4',
+      poster: '/images/pic1 (66).jpeg',
+      title: 'Interior Design Walkthrough — Showcase V',
+      category: 'Videos',
+      aspect: 'landscape',
+    },
+    {
+      id: 'vid-6',
+      type: 'video',
+      src: '/videos/videos1 (6).mp4',
+      poster: '/images/pic1 (70).jpeg',
+      title: 'Bespoke Woodwork & Lighting — Showcase VI',
+      category: 'Videos',
+      aspect: 'landscape',
+    },
+    {
+      id: 'vid-7',
+      type: 'video',
+      src: '/videos/videos1 (7).mp4',
+      poster: '/images/pic1 (73).jpeg',
+      title: 'Residential & Ceiling Tour — Showcase VII',
+      category: 'Videos',
+      aspect: 'landscape',
+    },
+    {
+      id: 'vid-8',
+      type: 'video',
+      src: '/videos/videos1 (8).mp4',
+      poster: '/images/pic1 (76).jpeg',
+      title: 'Full Turnkey Project Tour — Showcase VIII',
+      category: 'Videos',
+      aspect: 'landscape',
+    },
+    {
+      id: 'vid-9',
+      type: 'video',
+      src: '/videos/videos1 (9).mp4',
+      poster: '/images/pic1 (29).jpeg',
+      title: 'Executed Space Highlights — Showcase IX',
       category: 'Videos',
       aspect: 'landscape',
     },

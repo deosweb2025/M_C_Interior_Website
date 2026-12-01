@@ -69,7 +69,7 @@ export default function AboutPreview() {
       type: 'image' as const,
       src: aboutPreview.secondaryImage,
       title: 'Commercial Timber Joinery & Illuminated Display',
-      category: 'Commercial & Salon',
+      category: 'Commercial & Showrooms',
     },
   ];
 

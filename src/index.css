@@ -2,7 +2,9 @@
 
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-navbar: "Marcellus", "Cinzel", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-geometric: "Syne", "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --color-alabaster: #FAF8F5;
@@ -75,6 +77,26 @@
   background-clip: text;
   color: transparent;
   animation: heroGradientShimmer 6s ease-in-out infinite;
+}
+
+@keyframes heroMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: heroMarqueeScroll 28s linear infinite;
+}
+
+.hero-marquee-group:hover .hero-marquee-track {
+  animation-play-state: paused;
 }
 
 /* Luxury animated tracing border for service cards */
@@ -173,6 +195,25 @@
 .gallery-dark-frame:hover::before {
   opacity: 1;
   animation-duration: 2.8s;
+}
+
+/* Bold 3D architectural signboard lettering for M . C . INTERIOR */
+.brand-3d-dark {
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 #e6dad4,
+    0 2px 0 #b93732,
+    0 3px 0 #7a1c18,
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.brand-3d-light {
+  color: #161212;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #d6c8c2,
+    0 3px 0 #b93732,
+    0 5px 10px rgba(22, 18, 18, 0.16);
 }
 
 /* Custom subtle scrollbar */

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Armchair,
   ArrowUpRight,
+  Briefcase,
   Building2,
   ChevronRight,
   Home,
@@ -10,8 +11,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Store,
-  UtensilsCrossed,
 } from 'lucide-react';
 import Container from './Container';
 import { siteData } from '../../data/siteData';
@@ -176,14 +175,23 @@ export default function PageHeader({
 
   /* 2. SERVICES PAGE: Unique Centered Architectural Discipline Showcase Header (Consistent on Laptop & Mobile) */
   if (variant === 'dark-cinematic') {
-    const serviceIcons = [
-      Home,
-      UtensilsCrossed,
-      Store,
-      Lightbulb,
-      Armchair,
-      Building2,
-    ];
+    const headerSlugs = new Set([
+      'residential-interiors',
+      'false-ceiling-lighting',
+      'exterior-facade-cladding',
+      'custom-furniture-woodwork',
+      'commercial-interiors-showrooms',
+    ]);
+    const headerServices = siteData.services.filter((s) =>
+      headerSlugs.has(s.slug),
+    );
+    const serviceIcons: Record<string, typeof Home> = {
+      'residential-interiors': Home,
+      'false-ceiling-lighting': Lightbulb,
+      'exterior-facade-cladding': Building2,
+      'custom-furniture-woodwork': Armchair,
+      'commercial-interiors-showrooms': Briefcase,
+    };
 
     return (
       <header className="relative pt-28 pb-12 sm:pt-36 sm:pb-16 bg-[#161212] text-[#FAF8F5] overflow-hidden border-b border-white/10">
@@ -245,15 +253,15 @@ export default function PageHeader({
             )}
           </motion.div>
 
-          {/* Interactive 6-Discipline Architectural Grid (2x3 Mobile, 3x2 Tablet, 6x1 Laptop) */}
+          {/* Interactive 5-Discipline Architectural Grid */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12 }}
-            className="mt-9 sm:mt-11 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+            className="mt-9 sm:mt-11 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
           >
-            {siteData.services.map((s, idx) => {
-              const Icon = serviceIcons[idx] || Home;
+            {headerServices.map((s) => {
+              const Icon = serviceIcons[s.slug] || Home;
               return (
                 <Link
                   key={s.slug}

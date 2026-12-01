@@ -1,88 +1,80 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../../data/siteData';
 import { gsap } from '../../animations/gsapConfig';
 import { useGsapContext } from '../../hooks/useGsap';
 import Container from '../common/Container';
 
-const SLIDE_DURATION_MS = 3000;
-
 export default function Hero() {
-  const slides = siteData.home.hero.slides;
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
   const heroRef = useGsapContext<HTMLElement>(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-eyebrow', { y: 18, opacity: 0, duration: 0.6 })
+    tl.from('.hero-badge', { y: 16, opacity: 0, duration: 0.55 })
       .from('.hero-title', { y: 28, opacity: 0, duration: 0.75 }, '-=0.35')
       .from('.hero-desc', { y: 20, opacity: 0, duration: 0.65 }, '-=0.45')
       .from('.hero-actions', { y: 18, opacity: 0, duration: 0.6 }, '-=0.4');
   }, []);
 
   return (
-    <section
-      ref={heroRef}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#161212] text-white flex items-center pt-24 pb-20 sm:py-32"
-    >
-      {/* 3-Image Cinematic Auto-Advancing Background (Every 3 Seconds) */}
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={slides[activeSlide].image}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              opacity: { duration: 0.9, ease: 'easeInOut' },
-              scale: { duration: 3.4, ease: 'easeOut' },
-            }}
-            className="absolute inset-0"
-          >
-            <img
-              src={slides[activeSlide].image}
-              alt={slides[activeSlide].caption}
-              className="img-enhanced h-full w-full object-cover brightness-[1.06]"
-            />
-          </motion.div>
-        </AnimatePresence>
+    <section ref={heroRef} className="pt-[81px] bg-[#FAF8F5]">
+      <div className="relative min-h-[calc(100svh-81px)] w-full overflow-hidden bg-[#161212] text-white flex items-center justify-center py-20 sm:py-28">
+        {/* Enhanced Cinematic Hero Video Background (Starts cleanly below Navbar) */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <video
+            src="/videos/videos1 (4).mp4"
+            poster="/images/hero-59.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover scale-[1.03] contrast-[1.12] saturate-[1.14] brightness-[0.95]"
+          />
 
-        {/* Bright, Balanced Editorial Scrims */}
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#120E0E]/82 via-[#120E0E]/48 to-transparent" />
-        <div className="sm:hidden absolute inset-0 bg-gradient-to-t from-[#120E0E]/90 via-[#120E0E]/55 to-[#120E0E]/35" />
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#120E0E]/50 via-transparent to-[#120E0E]/30" />
-      </div>
+          {/* Balanced Centered Editorial Scrim + Cinematic Vignette */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#120E0E]/65 via-[#120E0E]/45 to-[#120E0E]/75" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(12,9,9,0.55)_100%)]" />
+        </div>
 
-      <Container className="relative z-20">
-        <div className="max-w-3xl text-center sm:text-left mx-auto sm:mx-0">
-          <div className="hero-eyebrow flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 mb-4 sm:mb-5">
-            <span className="h-[2px] w-6 sm:w-8 bg-[#B93732] shrink-0" />
-            <span className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] sm:tracking-[0.22em] text-white drop-shadow-sm">
-              {siteData.home.hero.eyebrow}
-            </span>
+        <Container className="relative z-20">
+        <div className="mx-auto max-w-4xl text-center flex flex-col items-center">
+          {/* Highlighted "COMPLETE INTERIOR SOLUTION" Heading */}
+          <div className="hero-badge mb-4 sm:mb-5 flex items-center justify-center gap-3 sm:gap-4">
+            <span className="hidden sm:block h-[1.5px] w-8 bg-gradient-to-r from-transparent to-[#E05A53]" />
+            <p className="font-navbar text-lg sm:text-2xl lg:text-[1.75rem] font-normal uppercase tracking-[0.18em] text-[#FAF8F5] [text-shadow:0_2px_18px_rgba(185,55,50,0.45),0_2px_10px_rgba(0,0,0,0.75)]">
+              {siteData.company.tagline}
+            </p>
+            <span className="hidden sm:block h-[1.5px] w-8 bg-gradient-to-l from-transparent to-[#E05A53]" />
           </div>
 
-          <h1 className="hero-title hero-animated-gradient font-display text-[2.5rem] leading-[1.04] sm:text-6xl lg:text-[5rem] font-medium sm:leading-[1.01] tracking-[-0.02em]">
-            Spaces Crafted with{' '}
-            <span className="italic font-normal">
-              Architectural
-            </span>{' '}
-            Precision.
-          </h1>
+          <div className="hero-title hero-marquee-group relative w-full overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_86%,transparent_100%)]">
+            <div className="hero-marquee-track items-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+              {[0, 1].map((dup) => (
+                <h1
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="hero-animated-gradient font-navbar text-[2.2rem] leading-[1.15] sm:text-5xl lg:text-[4.25rem] font-normal tracking-[-0.01em] whitespace-nowrap flex items-center"
+                >
+                  <span>
+                    Spaces Crafted with Architectural Precision.
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mx-7 sm:mx-10 inline-flex items-center gap-2.5 shrink-0"
+                  >
+                    <span className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#E05A53]" />
+                    <span className="h-2 w-2 rotate-45 bg-[#E05A53] shadow-[0_0_10px_rgba(224,90,83,0.75)]" />
+                    <span className="h-[1px] w-7 bg-gradient-to-l from-transparent to-[#E05A53]" />
+                  </span>
+                </h1>
+              ))}
+            </div>
+          </div>
 
-          <p className="hero-desc mt-4 sm:mt-6 text-base sm:text-lg font-medium text-white leading-relaxed max-w-xl mx-auto sm:mx-0 [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
+          <p className="hero-desc mt-5 sm:mt-6 text-base sm:text-lg font-medium text-white leading-relaxed max-w-3xl mx-auto [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
             {siteData.home.hero.description}
           </p>
 
-          <div className="hero-actions mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+          <div className="hero-actions mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
             <Link
               to={siteData.home.hero.primaryCta.path}
               className="group inline-flex items-center justify-center gap-3 rounded-sm bg-[#B93732] px-7 py-3.5 sm:py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-lg shadow-black/25 transition hover:bg-[#962925]"
@@ -99,7 +91,8 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   );
 }

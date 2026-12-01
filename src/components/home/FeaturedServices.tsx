@@ -7,7 +7,19 @@ import { useGsapContext } from '../../hooks/useGsap';
 import Container from '../common/Container';
 import SectionHeading from '../common/SectionHeading';
 
+const HOME_HIGHLIGHTED_SLUGS = new Set([
+  'residential-interiors',
+  'false-ceiling-lighting',
+  'exterior-facade-cladding',
+  'custom-furniture-woodwork',
+  'commercial-interiors-showrooms',
+]);
+
 export default function FeaturedServices() {
+  const highlightedServices = siteData.services.filter((service) =>
+    HOME_HIGHLIGHTED_SLUGS.has(service.slug),
+  );
+
   const sectionRef = useGsapContext<HTMLElement>((_, el) => {
     gsap.from('.service-card-item', {
       y: 26,
@@ -82,9 +94,14 @@ export default function FeaturedServices() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-          {siteData.services.map((service) => (
-            <div key={service.slug} className="service-card-item service-card-frame">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-7">
+          {highlightedServices.map((service, idx) => (
+            <div
+              key={service.slug}
+              className={`service-card-item service-card-frame ${
+                idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              }`}
+            >
               <Link
                 to={`/services/${service.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-[3px] bg-[#FAF8F5]"
