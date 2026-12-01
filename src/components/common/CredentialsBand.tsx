@@ -25,7 +25,7 @@ const RIBBON_ITEMS: RibbonItem[] = [
     id: 'projects',
     countTo: 500,
     suffix: '+',
-    title: 'Projects Completed',
+    title: 'Projects',
     subtitle: 'Homes & Commercial',
     icon: Building2,
   },
@@ -90,7 +90,7 @@ function AnimatedCounter({
 
 export default function CredentialsBand() {
   const bandRef = useRef<HTMLElement>(null);
-  const isInView = useInView(bandRef, { once: true, amount: 0.25 });
+  const isInView = useInView(bandRef, { once: true, amount: 'some' });
 
   return (
     <section
@@ -114,9 +114,9 @@ export default function CredentialsBand() {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: 'easeOut' }}
+                initial={{ opacity: 0.9, y: 10 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
                 className={`group flex flex-col items-center text-center px-3 sm:px-4 ${
                   isLastOddMobile ? 'col-span-2 sm:col-span-1' : ''
                 }`}

@@ -26,7 +26,7 @@ export default function Hero() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             className="h-full w-full object-cover scale-[1.03] contrast-[1.12] saturate-[1.14] brightness-[0.95]"
           />
 

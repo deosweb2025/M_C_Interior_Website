@@ -47,9 +47,8 @@ export default function Navbar() {
             <BrandLogo size={56} className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div className="leading-none">
               <span
-                className={`block font-navbar text-2xl sm:text-[1.7rem] font-semibold tracking-[0.05em] transition-colors ${
-                  useLightText ? 'text-white' : 'text-[#161212]'
-                }`}
+                className={`block font-navbar text-2xl sm:text-[1.7rem] font-semibold tracking-[0.05em] transition-colors ${useLightText ? 'text-white' : 'text-[#161212]'
+                  }`}
               >
                 M.C. INTERIOR
               </span>
@@ -72,12 +71,11 @@ export default function Navbar() {
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `relative font-navbar text-[14px] xl:text-[15px] font-semibold uppercase tracking-[0.12em] py-1.5 transition-colors ${
-                    isActive
-                      ? useLightText
-                        ? 'text-[#FF7870] [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]'
-                        : 'text-[#B93732]'
-                      : useLightText
+                  `relative font-navbar text-[14px] xl:text-[15px] font-semibold uppercase tracking-[0.12em] py-1.5 transition-colors ${isActive
+                    ? useLightText
+                      ? 'text-[#FF7870] [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]'
+                      : 'text-[#B93732]'
+                    : useLightText
                       ? 'text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.85)] hover:text-[#F2847D]'
                       : 'text-[#161212] hover:text-[#B93732]'
                   }`
